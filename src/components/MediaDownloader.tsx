@@ -219,7 +219,7 @@ export function MediaDownloader() {
           >
             <path d="M20 6 9 17l-5-5" />
           </svg>
-          Downloaded. Paste another link whenever you like.
+          Downloaded.
         </p>
       )}
 

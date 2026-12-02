@@ -10,11 +10,11 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Download Videos & Photos",
   description:
-    "Paste a link from YouTube, TikTok, Instagram and more. Free, no account.",
+    "Paste a link from YouTube, TikTok, Instagram and more.",
   openGraph: {
     title: "Downvid — Download Videos & Photos",
     description:
-      "Paste a link from YouTube, TikTok, Instagram and more. Free, no account.",
+      "Paste a link from YouTube, TikTok, Instagram and more.",
   },
   alternates: {
     canonical: "/",
@@ -28,7 +28,7 @@ export default function MediaPage() {
       <DownloaderPageShell
         mode="media"
         title="Download videos and photos."
-        description="Paste a link from YouTube, TikTok, Instagram or anywhere else. Free, and no account."
+        description="Paste a link from YouTube, TikTok, Instagram or anywhere else. Free, and no account needed."
         panelLabel="Video downloader"
       >
         <MediaDownloader />

@@ -9,11 +9,11 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Find Songs & Download Music",
   description:
-    "Just tell us the song or who sings it — tap your match and it's downloading.",
+    "Search by song or artist, then pick the match to download.",
   openGraph: {
     title: "Downvid — Find Songs & Download Music",
     description:
-      "Just tell us the song or who sings it — tap your match and it's downloading.",
+      "Search by song or artist, then pick the match to download.",
   },
   alternates: {
     canonical: "/music",
@@ -26,7 +26,7 @@ export default function MusicPage() {
       <DownloaderPageShell
         mode="music"
         title="Find a song. Keep the file."
-        description="Type a song or an artist. Pick the match and the audio downloads. No link needed."
+        description="Type a song or an artist, then pick the match to download."
         panelLabel="Music search"
       >
         <MusicSearch />

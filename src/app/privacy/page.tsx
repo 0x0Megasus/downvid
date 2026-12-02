@@ -31,8 +31,8 @@ export default function PrivacyPage() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                 Downvid does not collect, store, or share personal information.
-                No accounts, logins, or email addresses are needed. Submitted
-                links are processed in real time and not stored.
+                No accounts or email addresses are needed. Submitted links are
+                not stored.
               </p>
             </section>
 
@@ -41,8 +41,8 @@ export default function PrivacyPage() {
                 How we use data
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Links are used only to fetch the media you asked for and deliver
-                it to you. Once the transfer is complete, the data is discarded.
+                Links are used only to fetch the media you asked for. Once the
+                transfer is complete, the data is discarded.
               </p>
             </section>
 
@@ -51,9 +51,9 @@ export default function PrivacyPage() {
                 Cookies
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Downvid does not use cookies for tracking or analytics. Minimal
-                local storage holds a random ID so music search can work. No
-                personal data is stored there.
+                Downvid does not use cookies for tracking or analytics. Local
+                storage holds a random ID so music search can work. No personal
+                data is stored.
               </p>
             </section>
 

@@ -103,7 +103,7 @@ export function useMusicSearch() {
         setSuggestions([]);
         setSelectedSuggestion(null);
         setCompletedTitle(null);
-        setError("That list expired — type the song or singer again to get fresh results.");
+        setError("That list expired — search again.");
         return;
       }
       setError("");
@@ -128,7 +128,7 @@ export function useMusicSearch() {
           setSelectedSuggestion(null);
           setSessionId("");
           setCompletedTitle(null);
-          setError("That list expired — type the song or singer again to get fresh results.");
+          setError("That list expired — search again.");
         } else {
           // Keep selection so user can tap again to retry
           setError(msg);

@@ -13,11 +13,11 @@ export const PHASE_MESSAGES: Record<
   | "error",
   string
 > = {
-  connecting: "Connecting to server...",
-  queued: "Queued... waiting in line",
-  downloading: "Downloading media...",
-  processing: "Processing your file...",
-  uploading: "Almost there...",
-  complete: "Done! Starting download...",
+  connecting: "Connecting…",
+  queued: "Waiting in line…",
+  downloading: "Downloading…",
+  processing: "Processing…",
+  uploading: "Finishing up…",
+  complete: "Starting download…",
   error: "Download failed",
 };

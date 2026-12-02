@@ -207,7 +207,7 @@ export function MusicSearch() {
             >
               <path d="M20 6 9 17l-5-5" />
             </svg>
-            Downloaded. Type another song for fresh results.
+            Downloaded.
           </p>
         </div>
       )}
@@ -246,17 +246,6 @@ export function MusicSearch() {
                 </li>
               ))}
           </ol>
-        )}
-
-      {!isSearching &&
-        !isDownloading &&
-        !isBusy &&
-        status !== "complete" &&
-        suggestions.length === 0 &&
-        !error && (
-          <p className="text-sm text-ink-soft">
-            Results appear here after you search.
-          </p>
         )}
     </div>
   );

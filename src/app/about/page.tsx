@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Learn about Downvid - the free, no-login video and music downloader.",
   openGraph: {
     title: "About Downvid",
-    description: "Free video and music downloader. No login required.",
+    description: "Free video and music downloader.",
   },
 };
 
@@ -32,7 +32,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                 Downvid is a free online tool that turns a link or a song name
-                into a file you keep. No account, no login, no ads.
+                into a file you keep. No account, no ads.
               </p>
             </section>
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-soft marker:text-ink">
                 <li>Copy the link to a video or photo.</li>
                 <li>Paste it into the box on the Video tab.</li>
-                <li>Press Download. The file saves when it is ready.</li>
+                <li>Press Download and wait for the file.</li>
               </ol>
             </section>
 
@@ -54,12 +54,8 @@ export default function AboutPage() {
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-soft marker:text-ink">
                 <li>Open the Music tab and type a song or artist.</li>
                 <li>Pick your track from the matches.</li>
-                <li>The audio downloads once it is processed.</li>
+                <li>Press the track to download the audio.</li>
               </ol>
-              <p className="mt-3 text-xs leading-relaxed text-ink-soft">
-                No link needed. Each search creates a temporary session that
-                ends after one download.
-              </p>
             </section>
 
             <section className="py-6">
@@ -77,7 +73,7 @@ export default function AboutPage() {
                 Why Downvid?
               </h2>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft marker:text-action">
-                <li>Free to use, with no account or login.</li>
+                <li>Free to use, with no account.</li>
                 <li>No ads or pop-ups in the way.</li>
                 <li>Works on desktop and on a phone.</li>
                 <li>Downloads are processed and then discarded.</li>
