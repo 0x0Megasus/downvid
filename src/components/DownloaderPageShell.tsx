@@ -17,7 +17,7 @@ const STEPS: Record<Mode, string[]> = {
     "Download the file",
   ],
   music: [
-    "Type a song or artist",
+    "Type a song or artist name",
     "Pick the right match",
     "Download the audio",
   ],

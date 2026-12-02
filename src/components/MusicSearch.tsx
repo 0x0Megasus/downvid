@@ -77,7 +77,7 @@ export function MusicSearch() {
           htmlFor="music-query"
           className="block text-sm font-semibold text-ink"
         >
-          Song or artist
+          Song or artist name
         </label>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
           <Input
@@ -94,7 +94,7 @@ export function MusicSearch() {
             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
             error={error || undefined}
             disabled={isSearching || isBusy || isDownloading}
-            aria-label="Song or artist"
+            aria-label="Song or artist name"
           />
           <Button
             onClick={handleSearch}
