@@ -5,19 +5,11 @@ import { Input } from "./ui/Input";
 import { Button } from "./ui/Button";
 import { ProgressBar } from "./ui/ProgressBar";
 import { DownloadCat, type CatMood } from "./DownloadCat";
+import { Turnstile } from "./Turnstile";
 import { submitDownload, getFileDownloadUrl } from "@/lib/api";
 import { checkUrl } from "@/lib/validators";
-import { pushToast } from "@/lib/toast";
 import { useProgress } from "@/hooks/useProgress";
-
-const PLATFORM_HINTS = [
-  "YouTube",
-  "TikTok",
-  "Instagram",
-  "Facebook",
-  "Pinterest",
-  "X",
-];
+import { useTurnstile } from "@/hooks/useTurnstile";
 
 export function MediaDownloader() {
   const [url, setUrl] = useState("");
@@ -26,6 +18,14 @@ export function MediaDownloader() {
   const [requesting, setRequesting] = useState(false);
   const { progress, status, statusMessage, startPolling, reset } =
     useProgress();
+  const {
+    token: turnstileToken,
+    setToken: setTurnstileToken,
+    reset: resetTurnstile,
+    resetKey: turnstileResetKey,
+    siteKey: turnstileSiteKey,
+    enabled: turnstileEnabled,
+  } = useTurnstile();
   const idRef = useRef<string | null>(null);
 
   const triggerBrowserDownload = useCallback((id: string) => {
@@ -52,16 +52,6 @@ export function MediaDownloader() {
     };
   }, []);
 
-  useEffect(() => {
-    if (error) pushToast(error);
-  }, [error]);
-
-  useEffect(() => {
-    if (status === "error") {
-      pushToast(statusMessage || "The transfer stopped. Check the link and retry.");
-    }
-  }, [status, statusMessage]);
-
   const handleSubmit = useCallback(async () => {
     setError("");
     setDownloadId(null);
@@ -72,28 +62,34 @@ export function MediaDownloader() {
     }
     const check = checkUrl(trimmed);
     if (check === "invalid") {
-      setError("That doesn't look like a link. Paste the full address, starting with https://");
+      setError("That isn't a link yet. Paste the full address, starting with https://");
       return;
     }
     if (check === "unsupported") {
-      setError("We can't download from that site yet. Try YouTube, TikTok or Instagram.");
+      setError("That site isn't supported yet. Try YouTube, TikTok or Instagram.");
+      return;
+    }
+    if (turnstileEnabled && !turnstileToken) {
+      setError("Complete the verification first.");
       return;
     }
 
-    // Show loading state immediately, before the server responds
     setRequesting(true);
     try {
-      const { id } = await submitDownload(trimmed);
+      const { id } = await submitDownload(trimmed, turnstileToken || undefined);
       idRef.current = id;
       startPolling(id);
     } catch (err) {
       idRef.current = null;
-      setError(err instanceof Error ? err.message : "Could not reach the service.");
+      setError(
+        err instanceof Error ? err.message : "Could not reach the service. Try again.",
+      );
       reset();
     } finally {
       setRequesting(false);
+      resetTurnstile();
     }
-  }, [url, startPolling, reset]);
+  }, [url, startPolling, reset, turnstileToken, turnstileEnabled, resetTurnstile]);
 
   const handleReset = useCallback(() => {
     idRef.current = null;
@@ -120,93 +116,117 @@ export function MediaDownloader() {
           : "idle";
 
   return (
-    <div className="space-y-4">
-      <div className="flex h-12 items-end justify-center">
+    <div className="space-y-5">
+      <div className="flex justify-center">
         <DownloadCat mood={mood} />
       </div>
-      <div className="flex gap-2">
-        <label htmlFor="media-url" className="sr-only">
+
+      <div className="space-y-2">
+        <label
+          htmlFor="media-url"
+          className="block text-sm font-semibold text-ink"
+        >
           Video link
         </label>
-        <Input
-          id="media-url"
-          type="url"
-          autoComplete="off"
-          spellCheck={false}
-          placeholder="Paste a link"
-          value={url}
-          onChange={(e) => {
-            setUrl(e.target.value);
-            if (error) setError("");
-            if (status !== "idle") {
-              idRef.current = null;
-              setDownloadId(null);
-              reset();
-            }
-          }}
-          onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-          invalid={!!error}
-          disabled={isBusy}
-          aria-label="Video link"
-        />
-        <Button
-          onClick={handleSubmit}
-          loading={isBusy}
-          disabled={isEmpty || isBusy}
-          className="shrink-0 min-w-[100px]"
-        >
-          Download
-        </Button>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+          <Input
+            id="media-url"
+            type="url"
+            inputMode="url"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="https://…"
+            value={url}
+            onChange={(e) => {
+              setUrl(e.target.value);
+              if (error) setError("");
+              if (status !== "idle") {
+                idRef.current = null;
+                setDownloadId(null);
+                reset();
+              }
+            }}
+            onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+            error={error || undefined}
+            disabled={isBusy}
+            aria-label="Video link"
+          />
+          <Button
+            onClick={handleSubmit}
+            loading={isBusy}
+            size="lg"
+            disabled={isEmpty || isBusy || (turnstileEnabled && !turnstileToken)}
+            className="w-full shrink-0 sm:w-auto sm:min-w-[116px]"
+          >
+            Download
+          </Button>
+        </div>
       </div>
 
+      {turnstileEnabled && !isBusy && (
+        <div className="flex justify-center">
+          <Turnstile
+            key={turnstileResetKey}
+            siteKey={turnstileSiteKey}
+            action="download"
+            onToken={setTurnstileToken}
+          />
+        </div>
+      )}
+
       {isBusy && (
-        <div className="animate-fadeIn rounded-sm border border-hairline bg-raise/60 px-3.5 py-3" aria-live="polite">
-          <div className="flex items-center justify-between gap-3">
-            <p className="flex min-w-0 items-center gap-2 text-[13px] text-zinc-200">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal animate-pulse-dot"
-              />
-              <span className="truncate">
-                {requesting ? "Sending your link…" : statusMessage}
-              </span>
+        <div
+          className="animate-fadeIn rounded-xl border border-line bg-paper-2/60 p-4 motion-reduce:animate-none"
+          aria-live="polite"
+        >
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="min-w-0 truncate text-sm text-ink">
+              {requesting ? "Sending your link…" : statusMessage}
             </p>
-            <span className="shrink-0 font-mono text-[13px] text-zinc-400 tabular-nums">
+            <span className="shrink-0 font-mono text-sm tabular-nums text-ink-soft">
               {progress}%
             </span>
           </div>
-          <ProgressBar value={progress} className="mt-2.5" />
+          <ProgressBar value={progress} className="mt-3" />
         </div>
       )}
 
       {status === "error" && (
-        <div className="flex items-center justify-between gap-3 rounded-sm border border-red-500/20 bg-red-500/[0.06] px-3.5 py-2.5">
-          <p className="text-[13px] text-red-300">
-            {statusMessage || "The transfer stopped. Check the link and retry."}
+        <div
+          className="animate-fadeIn flex items-center justify-between gap-3 rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 motion-reduce:animate-none"
+          role="alert"
+        >
+          <p className="text-sm text-ink">
+            {statusMessage || "The transfer stopped. Check the link and try again."}
           </p>
-          <Button variant="ghost" size="sm" onClick={handleReset}>
+          <Button variant="secondary" size="sm" onClick={handleReset}>
             Retry
           </Button>
         </div>
       )}
 
       {status === "complete" && downloadId && (
-        <p className="text-[13px] text-emerald-300 animate-fadeIn">
-          Downloaded. Paste another link anytime.
+        <p className="animate-fadeIn flex items-center gap-2 text-sm text-ok motion-reduce:animate-none">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-4 w-4 shrink-0"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          Downloaded. Paste another link whenever you like.
         </p>
       )}
 
       {status === "idle" && (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Supported platforms">
-          {PLATFORM_HINTS.map((p) => (
-            <li
-              key={p}
-              className="rounded-sm border border-hairline bg-raise/50 px-2 py-1 font-mono text-[11px] text-zinc-500"
-            >
-              {p}
-            </li>
-          ))}
-        </ul>
+        <p className="text-sm leading-relaxed text-ink-soft">
+          Works with YouTube, TikTok, Instagram, Facebook and more.
+        </p>
       )}
     </div>
   );

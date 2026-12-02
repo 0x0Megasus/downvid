@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PLATFORMS } from "@/types";
 import { Navbar } from "@/components/Navbar";
+import { Wordmark } from "@/components/Wordmark";
 
 export const metadata: Metadata = {
   title: "About",
@@ -14,66 +15,72 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <main className="flex-1 flex items-center justify-center px-5 pb-24 pt-4">
-        <div className="w-full max-w-lg mx-auto space-y-5">
-          <h1 className="font-display text-[26px] sm:text-[32px] font-bold tracking-tight text-white">
+      <main className="flex-1 px-4 pb-28 pt-5 sm:px-6">
+        <div className="mx-auto w-full max-w-2xl">
+          <header>
+            <Wordmark />
+          </header>
+
+          <h1 className="mt-8 font-display text-4xl font-bold tracking-[-0.03em] text-ink sm:text-5xl">
             About
           </h1>
 
-          <div className="bg-panel border border-hairline rounded-sm p-5 space-y-5 text-sm">
-            <section>
-              <h2 className="text-[15px] font-semibold text-white mb-2">What is Downvid?</h2>
-              <p className="text-zinc-400 leading-relaxed text-[13px]">
-                Downvid is a free online tool that lets you download videos, images,
-                and music from popular social media platforms. No account creation,
-                no login, no tracking.
+          <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-card px-5 shadow-[var(--shadow-deck)] sm:px-7">
+            <section className="py-6">
+              <h2 className="font-display text-lg font-semibold text-ink">
+                What is Downvid?
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Downvid is a free online tool that turns a link or a song name
+                into a file you keep. No account, no login, no ads.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-[15px] font-semibold text-white mb-2">Video &amp; Image Downloads</h2>
-              <ol className="list-decimal list-inside space-y-1 text-[13px] text-zinc-400">
-                <li>Copy the URL of a video or image from any supported platform</li>
-                <li>Paste the URL into the input on the Video/Image tab</li>
-                <li>Click Download and wait for processing</li>
-                <li>Your file downloads automatically</li>
+            <section className="py-6">
+              <h2 className="font-display text-lg font-semibold text-ink">
+                Video and photo downloads
+              </h2>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-soft marker:text-ink">
+                <li>Copy the link to a video or photo.</li>
+                <li>Paste it into the box on the Video tab.</li>
+                <li>Press Download. The file saves when it is ready.</li>
               </ol>
             </section>
 
-            <section>
-              <h2 className="text-[15px] font-semibold text-white mb-2">Music Downloads</h2>
-              <ol className="list-decimal list-inside space-y-1 text-[13px] text-zinc-400">
-                <li>Switch to the Music tab and type a song or artist name</li>
-                <li>Select your track from the list of suggestions</li>
-                <li>Audio is extracted and processed in real time</li>
-                <li>Your music file downloads once ready</li>
+            <section className="py-6">
+              <h2 className="font-display text-lg font-semibold text-ink">
+                Music downloads
+              </h2>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-soft marker:text-ink">
+                <li>Open the Music tab and type a song or artist.</li>
+                <li>Pick your track from the matches.</li>
+                <li>The audio downloads once it is processed.</li>
               </ol>
-              <p className="text-[12px] text-zinc-500 mt-2 leading-relaxed">
-                No URL needed — just search by name. Each search creates a
-                temporary session that expires after one download.
+              <p className="mt-3 text-xs leading-relaxed text-ink-soft">
+                No link needed. Each search creates a temporary session that
+                ends after one download.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-[15px] font-semibold text-white mb-2.5">Supported Platforms</h2>
-              <div className="flex flex-wrap gap-1.5">
-                {PLATFORMS.map((p) => (
-                  <span key={p} className="px-2.5 py-1 bg-zinc-800 border border-zinc-700/50 rounded-sm text-[12px] text-zinc-300">
-                    {p}
-                  </span>
-                ))}
-              </div>
+            <section className="py-6">
+              <h2 className="font-display text-lg font-semibold text-ink">
+                Supported platforms
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                {PLATFORMS.slice(0, -1).join(", ")} and{" "}
+                {PLATFORMS[PLATFORMS.length - 1]}.
+              </p>
             </section>
 
-            <section>
-              <h2 className="text-[15px] font-semibold text-white mb-2">Why Downvid?</h2>
-              <ul className="space-y-1 text-[13px] text-zinc-400">
-                <li>&bull; Completely free</li>
-                <li>&bull; No account or login required</li>
-                <li>&bull; No ads or pop-ups</li>
-                <li>&bull; Supports YouTube, TikTok, Instagram, Facebook, Pinterest, Twitter/X and more</li>
-                <li>&bull; Works on desktop and mobile</li>
-                <li>&bull; Private — we don&apos;t store your downloads</li>
+            <section className="py-6">
+              <h2 className="font-display text-lg font-semibold text-ink">
+                Why Downvid?
+              </h2>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-soft marker:text-action">
+                <li>Free to use, with no account or login.</li>
+                <li>No ads or pop-ups in the way.</li>
+                <li>Works on desktop and on a phone.</li>
+                <li>Downloads are processed and then discarded.</li>
               </ul>
             </section>
           </div>

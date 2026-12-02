@@ -1,9 +1,5 @@
 import { NextResponse } from "next/server";
-
-const API_BASE =
-  process.env.BACKEND_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:5000";
+import { backendHeaders, backendUrl } from "@/lib/backend";
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{4,128}$/;
 
@@ -17,11 +13,13 @@ export async function GET(
   }
 
   try {
-    const headers: Record<string, string> = {};
+    const extraHeaders: Record<string, string> = {};
     const range = request.headers.get("range");
-    if (range) headers["Range"] = range;
+    if (range) extraHeaders["Range"] = range;
 
-    const res = await fetch(`${API_BASE}/api/file/${id}`, { headers });
+    const res = await fetch(backendUrl(`/api/file/${id}`), {
+      headers: backendHeaders(request, extraHeaders),
+    });
 
     if (!res.ok || !res.body) {
       let msg = "File not found";

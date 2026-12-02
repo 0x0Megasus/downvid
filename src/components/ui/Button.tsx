@@ -21,16 +21,16 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center font-semibold rounded-sm transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal/50 disabled:opacity-40 disabled:cursor-not-allowed select-none cursor-pointer active:scale-[0.98]",
+        "inline-flex select-none items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed",
         variant === "primary" &&
-          "bg-signal-deep hover:bg-signal active:bg-signal-deep text-white shadow-sm active:shadow-none active:translate-y-[0.5px]",
+          "bg-action text-on-action enabled:hover:bg-action-hover disabled:bg-line disabled:text-ink-soft",
         variant === "secondary" &&
-          "bg-raise hover:bg-zinc-800 active:bg-zinc-900 text-zinc-100 border border-hairline",
+          "border border-line bg-card text-ink enabled:hover:border-ink-soft disabled:opacity-50",
         variant === "ghost" &&
-          "bg-transparent hover:bg-raise active:bg-zinc-900 text-zinc-400 hover:text-white",
-        size === "sm" && "px-3 py-1.5 text-xs gap-1.5",
-        size === "md" && "px-4 py-2 text-sm gap-2",
-        size === "lg" && "px-5 py-2.5 text-sm gap-2",
+          "bg-transparent text-ink-soft enabled:hover:bg-paper-2 enabled:hover:text-ink disabled:opacity-50",
+        size === "sm" && "h-11 px-3 text-sm",
+        size === "md" && "h-11 px-4 text-sm",
+        size === "lg" && "h-12 px-5 text-base",
         className,
       )}
       disabled={disabled || loading}
@@ -41,7 +41,7 @@ export function Button({
         <span className="flex items-center gap-2">
           <svg
             aria-hidden="true"
-            className="animate-spin h-3.5 w-3.5"
+            className="h-4 w-4 animate-spin"
             viewBox="0 0 24 24"
             fill="none"
           >

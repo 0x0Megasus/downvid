@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
+import { Wordmark } from "@/components/Wordmark";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -13,46 +14,58 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <main className="flex-1 flex items-center justify-center px-5 pb-24 pt-4">
-      <div className="w-full max-w-lg mx-auto space-y-5">
-        <h1 className="font-display text-[26px] sm:text-[32px] font-bold tracking-tight text-white">
-          Privacy
-        </h1>
+      <main className="flex-1 px-4 pb-28 pt-5 sm:px-6">
+        <div className="mx-auto w-full max-w-2xl">
+          <header>
+            <Wordmark />
+          </header>
 
-        <div className="bg-panel border border-hairline rounded-sm p-5 space-y-5 text-[13px] text-zinc-400 leading-relaxed">
-          <section>
-            <h2 className="text-[15px] font-semibold text-white mb-2">Information We Collect</h2>
-            <p>
-              Downvid does not collect, store, or share any personal
-              information. No accounts, logins, or email addresses required.
-              Submitted URLs are processed in real-time and not stored.
+          <h1 className="mt-8 font-display text-4xl font-bold tracking-[-0.03em] text-ink sm:text-5xl">
+            Privacy
+          </h1>
+
+          <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-card px-5 shadow-[var(--shadow-deck)] sm:px-7">
+            <section className="py-6">
+              <h2 className="font-display text-lg font-semibold text-ink">
+                Information we collect
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Downvid does not collect, store, or share personal information.
+                No accounts, logins, or email addresses are needed. Submitted
+                links are processed in real time and not stored.
+              </p>
+            </section>
+
+            <section className="py-6">
+              <h2 className="font-display text-lg font-semibold text-ink">
+                How we use data
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Links are used only to fetch the media you asked for and deliver
+                it to you. Once the transfer is complete, the data is discarded.
+              </p>
+            </section>
+
+            <section className="py-6">
+              <h2 className="font-display text-lg font-semibold text-ink">
+                Cookies
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Downvid does not use cookies for tracking or analytics. Minimal
+                local storage holds a random ID so music search can work. No
+                personal data is stored there.
+              </p>
+            </section>
+
+            <p className="py-4 text-xs text-ink-soft">
+              Last updated:{" "}
+              {new Date().toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
             </p>
-          </section>
-
-          <section>
-            <h2 className="text-[15px] font-semibold text-white mb-2">How We Use Data</h2>
-            <p>
-              URLs are used solely to download requested media and deliver it to
-              you. Once complete, all data is immediately discarded. No logging,
-              tracking, or analysis of downloads.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-[15px] font-semibold text-white mb-2">Cookies</h2>
-            <p>
-              Downvid does not use cookies for tracking or analytics. Minimal
-              local storage is used only for client identification (a random
-              UUID) to enable music search. No personal data is stored.
-            </p>
-          </section>
-
-          <p className="text-[11px] text-zinc-600 pt-4 border-t border-hairline">
-            Last updated: {new Date().toLocaleDateString("en-US", {
-              year: "numeric", month: "long", day: "numeric",
-            })}
-          </p>
-        </div>
+          </div>
         </div>
       </main>
 

@@ -12,7 +12,10 @@ export function ProgressBar({ value, className }: ProgressBarProps) {
 
   return (
     <div
-      className={cn("w-full bg-zinc-800 rounded-[2px] h-[3px] overflow-hidden", className)}
+      className={cn(
+        "h-2 w-full overflow-hidden rounded-full bg-paper-2",
+        className,
+      )}
       role="progressbar"
       aria-valuenow={clamped}
       aria-valuemin={0}
@@ -20,23 +23,11 @@ export function ProgressBar({ value, className }: ProgressBarProps) {
     >
       <div
         className={cn(
-          "relative h-full rounded-[2px] transition-all duration-300 ease-out overflow-hidden",
-          clamped === 100 ? "bg-ok" : "bg-signal",
+          "h-full w-full origin-left rounded-full transition-transform duration-300 ease-out",
+          clamped === 100 ? "bg-ok" : "bg-action",
         )}
-        style={{ width: `${clamped}%` }}
-      >
-        {clamped > 0 && clamped < 100 && (
-          <span
-            aria-hidden="true"
-            className="animate-stripes absolute inset-0"
-            style={{
-              backgroundImage:
-                "linear-gradient(45deg, rgba(255,255,255,0.25) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.25) 75%, transparent 75%)",
-              backgroundSize: "14px 14px",
-            }}
-          />
-        )}
-      </div>
+        style={{ transform: `scaleX(${clamped / 100})` }}
+      />
     </div>
   );
 }

@@ -1,14 +1,10 @@
 import { NextResponse } from "next/server";
-
-const API_BASE =
-  process.env.BACKEND_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:5000";
+import { backendHeaders, backendUrl, jsonFromBackend } from "@/lib/backend";
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{4,128}$/;
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
@@ -19,7 +15,8 @@ export async function GET(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20_000);
   try {
-    const res = await fetch(`${API_BASE}/api/progress/${id}`, {
+    const res = await fetch(backendUrl(`/api/progress/${id}`), {
+      headers: backendHeaders(request),
       signal: controller.signal,
     });
     let data: unknown;
@@ -31,7 +28,7 @@ export async function GET(
         { status: 502 },
       );
     }
-    return NextResponse.json(data, { status: res.status });
+    return jsonFromBackend(res, data);
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") {
       return NextResponse.json(

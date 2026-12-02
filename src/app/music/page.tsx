@@ -25,8 +25,8 @@ export default function MusicPage() {
     <>
       <DownloaderPageShell
         mode="music"
-        title="Find the song, And download it."
-        description="Just tell us the song or who sings it — tap your match and it's downloading."
+        title="Find a song. Keep the file."
+        description="Type a song or an artist. Pick the match and the audio downloads. No link needed."
         panelLabel="Music search"
       >
         <MusicSearch />

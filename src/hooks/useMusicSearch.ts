@@ -95,7 +95,7 @@ export function useMusicSearch() {
   }, [query, resetProgress]);
 
   const handleSelect = useCallback(
-    async (option: SuggestionItem) => {
+    async (option: SuggestionItem, turnstileToken?: string) => {
       // Guard: never send an empty/expired session to the API.
       // This skips the technical "sessionId and optionId are required"
       // error and forces a fresh search instead.
@@ -113,7 +113,11 @@ export function useMusicSearch() {
       // Keep a copy so a failed download can be retried without re-search
       setIsDownloading(true);
       try {
-        const { id } = await downloadMusic(sessionId, String(option.index));
+        const { id } = await downloadMusic(
+          sessionId,
+          String(option.index),
+          turnstileToken,
+        );
         downloadIdRef.current = id;
         startPolling(id);
       } catch (err) {
@@ -137,11 +141,14 @@ export function useMusicSearch() {
     [sessionId, startPolling],
   );
 
-  const retryDownload = useCallback(() => {
-    // Retry only works while the session is still alive; otherwise the
-    // guard in handleSelect will ask for a fresh search.
-    if (selectedSuggestion) handleSelect(selectedSuggestion);
-  }, [selectedSuggestion, handleSelect]);
+  const retryDownload = useCallback(
+    (turnstileToken?: string) => {
+      // Retry only works while the session is still alive; otherwise the
+      // guard in handleSelect will ask for a fresh search.
+      if (selectedSuggestion) handleSelect(selectedSuggestion, turnstileToken);
+    },
+    [selectedSuggestion, handleSelect],
+  );
 
   const dismissResult = useCallback(() => {
     // Typing a new query invalidates the old session list immediately.

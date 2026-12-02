@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getProgress } from "@/lib/api";
+import { ApiError, getProgress } from "@/lib/api";
 import {
   POLL_INTERVAL_MS,
   POLL_TIMEOUT_MS,
@@ -90,7 +90,14 @@ export function useProgress() {
             setStatus("complete");
             setStatusMessage(PHASE_MESSAGES.complete);
           }
-        } catch {
+        } catch (err) {
+          // Rate limited: don't burn retries, just slow down on the next tick.
+          if (err instanceof ApiError && err.status === 429) {
+            const wait = err.retryAfter ? ` (${err.retryAfter}s)` : "";
+            setStatusMessage(`Server is busy, waiting${wait}…`);
+            return;
+          }
+
           retryCountRef.current += 1;
 
           if (retryCountRef.current >= MAX_RETRIES) {

@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
-
-const API_BASE =
-  process.env.BACKEND_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:5000";
+import {
+  backendHeaders,
+  backendUrl,
+  getClientIp,
+  jsonFromBackend,
+} from "@/lib/backend";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{4,128}$/;
 
@@ -26,7 +28,7 @@ async function fetchWithTimeout(
 }
 
 export async function POST(request: Request) {
-  let body: { url?: unknown };
+  let body: { url?: unknown; turnstileToken?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -46,12 +48,26 @@ export async function POST(request: Request) {
     return badRequest("Invalid URL format");
   }
 
+  const turnstileToken =
+    typeof body.turnstileToken === "string" ? body.turnstileToken : undefined;
+  const captcha = await verifyTurnstile(
+    turnstileToken,
+    getClientIp(request),
+    "download",
+  );
+  if (!captcha.ok) {
+    return NextResponse.json(
+      { error: captcha.error || "Captcha verification failed." },
+      { status: 403 },
+    );
+  }
+
   try {
     const res = await fetchWithTimeout(
-      `${API_BASE}/api/download`,
+      backendUrl("/api/download"),
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: backendHeaders(request, { "Content-Type": "application/json" }),
         body: JSON.stringify({ url }),
       },
       30_000,
@@ -68,7 +84,7 @@ export async function POST(request: Request) {
     if (!res.ok) {
       const msg =
         (data as { error?: string })?.error || "Failed to start download";
-      return NextResponse.json({ error: msg }, { status: res.status });
+      return jsonFromBackend(res, { error: msg });
     }
     const id = (data as { id?: unknown })?.id;
     if (typeof id !== "string" || !ID_PATTERN.test(id)) {

@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
-
-const API_BASE =
-  process.env.BACKEND_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:5000";
+import {
+  backendHeaders,
+  backendUrl,
+  getClientIp,
+  jsonFromBackend,
+} from "@/lib/backend";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 export async function POST(request: Request) {
-  let body: { sessionId?: unknown; optionId?: unknown };
+  let body: { sessionId?: unknown; optionId?: unknown; turnstileToken?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -27,12 +29,26 @@ export async function POST(request: Request) {
     );
   }
 
+  const turnstileToken =
+    typeof body.turnstileToken === "string" ? body.turnstileToken : undefined;
+  const captcha = await verifyTurnstile(
+    turnstileToken,
+    getClientIp(request),
+    "music_download",
+  );
+  if (!captcha.ok) {
+    return NextResponse.json(
+      { error: captcha.error || "Captcha verification failed." },
+      { status: 403 },
+    );
+  }
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30_000);
   try {
-    const res = await fetch(`${API_BASE}/api/music/download`, {
+    const res = await fetch(backendUrl("/api/music/download"), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: backendHeaders(request, { "Content-Type": "application/json" }),
       body: JSON.stringify({ sessionId, optionId }),
       signal: controller.signal,
     });
@@ -45,7 +61,7 @@ export async function POST(request: Request) {
         { status: 502 },
       );
     }
-    return NextResponse.json(data, { status: res.status });
+    return jsonFromBackend(res, data);
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") {
       return NextResponse.json(

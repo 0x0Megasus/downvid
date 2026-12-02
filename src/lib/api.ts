@@ -6,10 +6,11 @@ import type {
 } from "@/types";
 import { REQUEST_TIMEOUT_MS } from "@/lib/constants";
 
-class ApiError extends Error {
+export class ApiError extends Error {
   constructor(
     message: string,
     public status?: number,
+    public retryAfter?: number,
   ) {
     super(message);
     this.name = "ApiError";
@@ -42,7 +43,12 @@ async function request<T>(
         const parsed = JSON.parse(text);
         if (parsed.error) message = parsed.error;
       } catch {}
-      throw new ApiError(message, res.status);
+      const retryAfterHeader = Number(res.headers.get("retry-after"));
+      const retryAfter =
+        Number.isFinite(retryAfterHeader) && retryAfterHeader > 0
+          ? retryAfterHeader
+          : undefined;
+      throw new ApiError(message, res.status, retryAfter);
     }
     return res.json() as Promise<T>;
   } catch (err) {
@@ -54,10 +60,13 @@ async function request<T>(
   }
 }
 
-export async function submitDownload(url: string): Promise<DownloadResponse> {
+export async function submitDownload(
+  url: string,
+  turnstileToken?: string,
+): Promise<DownloadResponse> {
   return request<DownloadResponse>("/api/download", {
     method: "POST",
-    body: JSON.stringify({ url }),
+    body: JSON.stringify({ url, turnstileToken }),
   });
 }
 
@@ -79,10 +88,11 @@ export async function searchMusic(
 export async function downloadMusic(
   sessionId: string,
   optionId: string,
+  turnstileToken?: string,
 ): Promise<MusicDownloadResponse> {
   return request<MusicDownloadResponse>("/api/music/download", {
     method: "POST",
-    body: JSON.stringify({ sessionId, optionId }),
+    body: JSON.stringify({ sessionId, optionId, turnstileToken }),
   });
 }
 

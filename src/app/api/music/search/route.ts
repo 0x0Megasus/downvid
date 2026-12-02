@@ -1,9 +1,5 @@
 import { NextResponse } from "next/server";
-
-const API_BASE =
-  process.env.BACKEND_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:5000";
+import { backendHeaders, backendUrl, jsonFromBackend } from "@/lib/backend";
 
 export async function POST(request: Request) {
   let body: { query?: unknown };
@@ -37,12 +33,12 @@ export async function POST(request: Request) {
   const timeout = setTimeout(() => controller.abort(), 50_000);
 
   try {
-    const res = await fetch(`${API_BASE}/api/music/search`, {
+    const res = await fetch(backendUrl("/api/music/search"), {
       method: "POST",
-      headers: {
+      headers: backendHeaders(request, {
         "Content-Type": "application/json",
         "x-client-id": clientId,
-      },
+      }),
       body: JSON.stringify({ query }),
       signal: controller.signal,
     });
@@ -56,7 +52,7 @@ export async function POST(request: Request) {
         { status: 502 },
       );
     }
-    return NextResponse.json(data, { status: res.status });
+    return jsonFromBackend(res, data);
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") {
       return NextResponse.json(

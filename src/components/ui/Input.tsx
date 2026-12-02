@@ -10,21 +10,28 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export function Input({ className, error, invalid, id, ...props }: InputProps) {
   const bad = invalid || !!error;
+  const errorId = id ? `${id}-error` : undefined;
+
   return (
-    <div className="relative w-full">
+    <div className="w-full">
       <input
         id={id}
         aria-invalid={bad || undefined}
+        aria-describedby={error && errorId ? errorId : undefined}
         className={cn(
-          "w-full px-3.5 py-2.5 bg-raise border border-hairline rounded-sm text-white text-sm placeholder-zinc-600",
-          "outline-none focus:outline-none focus:border-zinc-500 focus:ring-0",
-          "transition-colors duration-150",
-          bad ? "border-red-500/60" : "hover:border-zinc-700",
+          "min-h-12 w-full rounded-lg border border-line bg-card px-3.5 py-3 text-base text-ink placeholder:text-ink-soft/60",
+          "transition-colors duration-150 hover:border-ink-soft/70 focus:border-ink-soft",
+          "focus-visible:outline-none focus-visible:border-ink focus-visible:shadow-[0_0_0_3px_var(--c-focus-halo)]",
+          bad && "border-danger",
           className,
         )}
         {...props}
       />
-      {error && <p className="absolute top-full mt-1 left-0 text-xs text-red-400 pointer-events-none">{error}</p>}
+      {error && (
+        <p id={errorId} role="alert" className="mt-2 text-sm text-danger">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

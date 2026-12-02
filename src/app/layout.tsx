@@ -1,20 +1,35 @@
-import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
-import { Toaster } from "@/components/ui/Toaster";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Instrument_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
+  variable: "--font-display-raw",
+  display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const body = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
+  variable: "--font-body-raw",
+  display: "swap",
 });
+
+const mono = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-mono-raw",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#efe8d8" },
+    { media: "(prefers-color-scheme: dark)", color: "#16120e" },
+  ],
+};
 
 const APP_NAME = "Downvid - Free Video & Music Downloader";
 const BASE_URL = "https://downvid-delta.vercel.app";
@@ -114,12 +129,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${GeistSans.variable} ${display.variable} ${mono.variable}`}>
-      <body
-        className="font-sans bg-black text-white antialiased min-h-dvh flex flex-col"
-      >
+    <html
+      lang="en"
+      className={`${body.variable} ${display.variable} ${mono.variable}`}
+    >
+      <body className="font-sans bg-paper text-ink antialiased min-h-dvh flex flex-col">
         {children}
-        <Toaster />
       </body>
     </html>
   );

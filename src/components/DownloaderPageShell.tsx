@@ -1,19 +1,31 @@
 import type { ReactNode } from "react";
 import type { Mode } from "@/types";
+import { Wordmark } from "@/components/Wordmark";
 
 interface DownloaderPageShellProps {
   mode: Mode;
   title: ReactNode;
   description: string;
   panelLabel: string;
-  jsonLdDescription?: string;
   children: ReactNode;
 }
 
+const STEPS: Record<Mode, string[]> = {
+  media: [
+    "Copy a video or photo link",
+    "Paste it into the box",
+    "Download the file",
+  ],
+  music: [
+    "Type a song or artist",
+    "Pick the right match",
+    "Download the audio",
+  ],
+};
+
 /**
  * Shared static shell for the Media (`/`) and Music (`/music`) pages.
- * Server-component friendly: no hooks, pure layout + copy.
- * Keeps both routes visually consistent without duplicating markup.
+ * The task sits in the deck on the right; the left column explains it.
  */
 export function DownloaderPageShell({
   mode,
@@ -22,36 +34,44 @@ export function DownloaderPageShell({
   panelLabel,
   children,
 }: DownloaderPageShellProps) {
-  void mode;
   return (
-    <main className="flex-1 flex items-center justify-center px-5 pb-24 pt-4">
-      <div className="w-full max-w-lg mx-auto">
-        <header className="mb-5 animate-rise">
-          <div className="flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-signal animate-pulse-dot"
-            />
-            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-zinc-400">
-              Downvid
-            </p>
-          </div>
-          <h1 className="mt-2 font-display text-[30px] sm:text-[38px] font-bold leading-[1.02] tracking-tight text-white text-balance">
-            {title}
-          </h1>{" "}
-          <br />
-          <p className="mt-1 text-[13px] sm:text-sm text-zinc-500">
-            {description}
+    <main className="flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl">
+        <header className="flex items-center justify-between gap-4">
+          <Wordmark />
+          <p className="text-xs text-ink-soft sm:text-sm">
+            Free. No account. No ads.
           </p>
         </header>
 
-        <section
-          aria-label={panelLabel}
-          className="bg-panel border border-hairline rounded-sm p-4 sm:p-5 animate-rise"
-          style={{ animationDelay: "90ms" }}
-        >
-          {children}
-        </section>
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14">
+          <div className="min-w-0 max-w-xl">
+            <h1 className="font-display text-[2.75rem] font-bold leading-[0.95] tracking-[-0.035em] break-words text-ink text-balance sm:text-6xl lg:text-[4.25rem]">
+              {title}
+            </h1>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">
+              {description}
+            </p>
+
+            <ol className="mt-8 hidden space-y-2.5 lg:block">
+              {STEPS[mode].map((step, i) => (
+                <li key={step} className="flex items-baseline gap-3 text-sm">
+                  <span className="font-mono text-xs text-ink-soft">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-ink">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <section
+            aria-label={panelLabel}
+            className="relative min-w-0 rounded-2xl border border-line bg-card p-5 shadow-[var(--shadow-deck)] sm:p-6"
+          >
+            {children}
+          </section>
+        </div>
       </div>
     </main>
   );

@@ -8,21 +8,18 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="flex-1 flex items-center justify-center px-5">
-      <div className="w-full max-w-lg rounded-sm border border-hairline bg-panel p-6 animate-rise">
-        <div className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal" />
-          <p className="text-[13px] font-semibold text-zinc-300">Downvid</p>
-        </div>
-        <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-white">
-          This screen broke
+    <div className="flex flex-1 items-center justify-center px-4 pb-24 pt-6">
+      <div className="w-full max-w-md rounded-2xl border border-line bg-card p-6 shadow-[var(--shadow-deck)]">
+        <p className="font-mono text-sm text-ink-soft">Downvid</p>
+        <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+          This page stopped loading
         </h2>
-        <p className="mt-1 text-[13px] text-zinc-500">
-          {error.message || "Reload the view and continue where you left off."}
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          {error.message || "Reload the page to pick up where you left off."}
         </p>
         <button
           onClick={reset}
-          className="mt-4 rounded-sm bg-signal-deep px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-signal active:scale-[0.98]"
+          className="mt-5 h-11 rounded-lg bg-action px-5 text-sm font-semibold text-on-action transition-colors hover:bg-action-hover active:translate-y-px"
         >
           Try again
         </button>

@@ -27,8 +27,8 @@ export default function MediaPage() {
       <LegacyModeRedirect />
       <DownloaderPageShell
         mode="media"
-        title="Download videos, And photos."
-        description="Paste a link from YouTube, TikTok, Instagram and more. Free, no account."
+        title="Download videos and photos."
+        description="Paste a link from YouTube, TikTok, Instagram or anywhere else. Free, and no account."
         panelLabel="Video downloader"
       >
         <MediaDownloader />

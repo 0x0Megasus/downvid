@@ -1,36 +1,93 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-display), var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-body-raw), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-display-raw), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-raw), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Transfer-deck tokens */
-  --color-base: #09090b;
-  --color-panel: #121214;
-  --color-raise: #1a1a1e;
-  --color-hairline: #232327;
-  --color-signal: #ff453a;
-  --color-signal-deep: #d92d20;
-  --color-ok: #4ade80;
+  /* Print-room palette. Every color has a job. */
+  --color-paper: var(--c-paper);
+  --color-paper-2: var(--c-paper-2);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-action: var(--c-action);
+  --color-action-hover: var(--c-action-hover);
+  --color-on-action: var(--c-on-action);
+  --color-blue: var(--c-blue);
+  --color-lime: var(--c-lime);
+  --color-pink: var(--c-pink);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+}
+
+:root {
+  color-scheme: light;
+
+  --c-paper: #efe8d8;
+  --c-paper-2: #e7ddc8;
+  --c-card: #fbf7ec;
+  --c-ink: #1b1814;
+  --c-ink-soft: #5a5346;
+  --c-line: #d6cbb5;
+  --c-line-strong: #1b1814;
+  --c-action: #b62e22;
+  --c-action-hover: #96251b;
+  --c-on-action: #fff8ef;
+  --c-blue: #2743c9;
+  --c-lime: #c9e36b;
+  --c-pink: #ffafc5;
+  --c-ok: #256b2b;
+  --c-ok-soft: #e2edcf;
+  --c-danger: #a8291f;
+  --c-danger-soft: #f6ddd6;
+  --c-focus-halo: rgba(27, 24, 20, 0.14);
+
+  --shadow-deck: 0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 30px 60px -38px rgba(27, 24, 20, 0.6);
+  --shadow-dock: 0 18px 40px -24px rgba(27, 24, 20, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --c-paper: #16120e;
+    --c-paper-2: #0f0c09;
+    --c-card: #221c16;
+    --c-ink: #f5eee0;
+    --c-ink-soft: #bcb09c;
+    --c-line: #3b3329;
+    --c-line-strong: #e8ddc9;
+    --c-action: #ff6a4d;
+    --c-action-hover: #ff826b;
+    --c-on-action: #1b130f;
+    --c-blue: #9db0ff;
+    --c-lime: #c9e36b;
+    --c-pink: #ffafc5;
+    --c-ok: #a9e08a;
+    --c-ok-soft: #243017;
+    --c-danger: #ff927a;
+    --c-danger-soft: #3a1c16;
+    --c-focus-halo: rgba(245, 238, 224, 0.16);
+
+    --shadow-deck: 0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 30px 60px -38px rgba(0, 0, 0, 0.8);
+    --shadow-dock: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+  }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @utility animate-fadeIn {
-  animation: fadeIn 0.2s ease-out;
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@utility animate-rise {
-  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes shimmer {
@@ -38,35 +95,7 @@
   to { background-position: -200% 0; }
 }
 
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.82); }
-}
-
-@utility animate-pulse-dot {
-  animation: pulse-dot 1.6s ease-in-out infinite;
-}
-
-@keyframes stripes {
-  from { background-position: 0 0; }
-  to { background-position: 28px 0; }
-}
-
-@utility animate-stripes {
-  animation: stripes 0.8s linear infinite;
-}
-
-/* Download cat */
-@keyframes cat-breathe {
-  0%, 100% { transform: translateY(0) scale(1, 1); }
-  50% { transform: translateY(-1px) scale(1.02, 0.98); }
-}
-
-@utility animate-cat-breathe {
-  animation: cat-breathe 2.4s ease-in-out infinite;
-  transform-origin: 50% 100%;
-}
-
+/* The cat only moves while work is happening, plus one hop on finish. */
 @keyframes cat-knead-left {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-3px); }
@@ -87,11 +116,12 @@
 
 @keyframes cat-hop {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  40% { transform: translateY(-6px); }
+  70% { transform: translateY(-2px); }
 }
 
 @utility animate-cat-hop {
-  animation: cat-hop 0.9s ease-in-out infinite;
+  animation: cat-hop 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 @keyframes cat-tail {
@@ -105,74 +135,72 @@
   transform-box: fill-box;
 }
 
-@keyframes z-float {
-  0% { opacity: 0; transform: translateY(2px) scale(0.8); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-8px) scale(1.1); }
-}
-
-@utility animate-z-float {
-  animation: z-float 2.4s ease-out infinite;
-}
-
-/* Staggered entrance for suggestion rows: one orchestrated cascade */
+/* Result rows appear in one short cascade after a search. */
 .stagger-children > * {
-  animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
-.stagger-children > *:nth-child(2) { animation-delay: 35ms; }
-.stagger-children > *:nth-child(3) { animation-delay: 70ms; }
-.stagger-children > *:nth-child(4) { animation-delay: 105ms; }
-.stagger-children > *:nth-child(5) { animation-delay: 140ms; }
-.stagger-children > *:nth-child(6) { animation-delay: 175ms; }
-.stagger-children > *:nth-child(7) { animation-delay: 210ms; }
-.stagger-children > *:nth-child(8) { animation-delay: 245ms; }
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.06) transparent;
-}
-
-::selection {
-  background-color: rgba(255, 69, 58, 0.3);
-}
+.stagger-children > *:nth-child(2) { animation-delay: 30ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 90ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 150ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 210ms; }
 
 html {
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  overscroll-behavior: none;
-  background-color: var(--color-base);
+  overscroll-behavior-y: none;
+  background-color: var(--c-paper);
+  /* Faint halftone, the only texture on the page. */
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--c-ink) 5%, transparent) 0.7px,
+    transparent 0.8px
+  );
+  background-size: 8px 8px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--c-ink) 18%, transparent) transparent;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--c-action) 26%, transparent);
+  color: var(--c-ink);
+}
+
+input,
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Inputs draw their own inset ring; everything else gets one clean outline. */
+:where(a, button, [role="button"]):focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 3px;
 }
 
 @utility safe-area-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Skeleton: static wash by default, shimmer only when motion is allowed */
 @utility skeleton {
   background: linear-gradient(
     100deg,
-    #1b1b1f 40%,
-    #26262c 50%,
-    #1b1b1f 60%
+    var(--c-paper-2) 40%,
+    color-mix(in srgb, var(--c-paper-2) 60%, var(--c-card)) 50%,
+    var(--c-paper-2) 60%
   );
   background-size: 200% 100%;
 }
 
 @utility skeleton-animated {
   animation: shimmer 1.5s ease-in-out infinite;
-}
-
-:focus-visible {
-  outline: 2px solid rgba(255, 69, 58, 0.6);
-  outline-offset: 2px;
-}
-
-input:focus,
-input:focus-visible {
-  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -182,5 +210,6 @@ input:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
