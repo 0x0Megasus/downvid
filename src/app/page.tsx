@@ -10,11 +10,11 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Download Videos & Photos",
   description:
-    "Paste a link from YouTube, TikTok, Instagram and more.",
+    "Paste a video link from YouTube, TikTok, Instagram and more, then press Download.",
   openGraph: {
     title: "Downvid — Download Videos & Photos",
     description:
-      "Paste a link from YouTube, TikTok, Instagram and more.",
+      "Paste a video link from YouTube, TikTok, Instagram and more, then press Download.",
   },
   alternates: {
     canonical: "/",

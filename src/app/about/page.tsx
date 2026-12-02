@@ -43,7 +43,7 @@ export default function AboutPage() {
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-soft marker:text-ink">
                 <li>Copy the link to a video or photo.</li>
                 <li>Paste it into the box on the Video tab.</li>
-                <li>Press Download and wait for the file.</li>
+                <li>Press Download; the file saves when it's ready.</li>
               </ol>
             </section>
 
@@ -52,9 +52,9 @@ export default function AboutPage() {
                 Music downloads
               </h2>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-soft marker:text-ink">
-                <li>Open the Music tab and type a song or artist.</li>
-                <li>Pick your track from the matches.</li>
-                <li>Press the track to download the audio.</li>
+                <li>Open the Music tab and type a song or an artist name.</li>
+                <li>Pick the song from the matches.</li>
+                <li>The audio downloads when it's ready.</li>
               </ol>
             </section>
 
